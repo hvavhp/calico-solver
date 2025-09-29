@@ -30,7 +30,7 @@ CAT_DIFFICULTY_GROUPS = {
 }
 
 # Board configuration - always use board 1
-BOARD_CONFIG = EdgeTileSettings.BOARD_1
+BOARD_CONFIG = EdgeTileSettings.BOARD_2
 
 # Cat weights (you can adjust these based on your preferences)
 CAT_WEIGHTS = {
@@ -104,14 +104,14 @@ def build_graph():
     return edges
 
 
-def add_virtual_vertices(vertex_edges, subsets, weights):
+def add_virtual_vertices(vertex_edges, subsets, weights, board_config=BOARD_CONFIG):
     """Add virtual vertices for pattern constraints."""
     dummy_design_goals = [
         DesignGoalTiles.SIX_UNIQUE.value,
         DesignGoalTiles.THREE_PAIRS.value,
         DesignGoalTiles.TWO_TRIPLETS.value,
     ]
-    board = QuiltBoard(edge_setting=BOARD_CONFIG, design_goal_tiles=dummy_design_goals)
+    board = QuiltBoard(edge_setting=board_config, design_goal_tiles=dummy_design_goals)
 
     hex_positions = [HexPosition.from_abs(i) for i in range(49)]
     is_edge_positions = [pos.is_edge_position() for pos in hex_positions]
@@ -160,7 +160,11 @@ class CatsModelComponents:
         self.same_label_idxs = same_label_idxs
 
 
-def add_cats_constraints(design_goals_model: DesignGoalsModel, cat_names: list[str]) -> CatsModelComponents:
+def add_cats_constraints(
+    design_goals_model: DesignGoalsModel,
+    cat_names: list[str],
+    board_config=BOARD_CONFIG,
+) -> CatsModelComponents:
     """
     Add cats constraints to an existing design goals model.
     Always uses board 1.
@@ -168,6 +172,7 @@ def add_cats_constraints(design_goals_model: DesignGoalsModel, cat_names: list[s
     Args:
         design_goals_model: DesignGoalsModel instance with CP-SAT model and pattern variables
         cat_names: List of 3 cat names to use
+        board_config: Board configuration settings (defaults to BOARD_CONFIG)
 
     Returns:
         CatsModelComponents: Container with all cats-related variables and data
@@ -182,7 +187,7 @@ def add_cats_constraints(design_goals_model: DesignGoalsModel, cat_names: list[s
     vertex_edges = build_graph()
 
     # Add virtual vertices and edges for pattern constraints
-    add_virtual_vertices(vertex_edges, subsets, weights)
+    add_virtual_vertices(vertex_edges, subsets, weights, board_config)
 
     vars_count = 49 + 6
     m = len(subsets)
@@ -201,7 +206,7 @@ def add_cats_constraints(design_goals_model: DesignGoalsModel, cat_names: list[s
         DesignGoalTiles.THREE_PAIRS.value,
         DesignGoalTiles.TWO_TRIPLETS.value,
     ]
-    board = QuiltBoard(edge_setting=BOARD_CONFIG, design_goal_tiles=dummy_design_goals)
+    board = QuiltBoard(edge_setting=board_config, design_goal_tiles=dummy_design_goals)
     pattern_groups: dict[int, dict[Pattern, list[int]]] = {}
     hex_positions = [HexPosition.from_abs(i) for i in range(49)]
     is_edge_positions = [pos.is_edge_position() for pos in hex_positions]
@@ -567,13 +572,18 @@ def solve_model(model, y, weights):
     return status, chosen, solver.ObjectiveValue(), solver
 
 
-def print_solution_board(design_goals_model: DesignGoalsModel, solver: cp_model.CpSolver):
+def print_solution_board(
+    design_goals_model: DesignGoalsModel,
+    solver: cp_model.CpSolver,
+    board_config=BOARD_CONFIG,
+):
     """
     Print the complete quilt board showing both color and pattern for each patch tile.
 
     Args:
         design_goals_model: The design goals model containing pattern and color variables
         solver: The solved CP-SAT solver containing solution values
+        board_config: Board configuration settings (defaults to BOARD_CONFIG)
     """
     from core.enums.color import Color
     from core.models.patch_tile import PatchTile
@@ -588,7 +598,7 @@ def print_solution_board(design_goals_model: DesignGoalsModel, solver: cp_model.
         DesignGoalTiles.THREE_PAIRS.value,
         DesignGoalTiles.TWO_TRIPLETS.value,
     ]
-    board = QuiltBoard(edge_setting=BOARD_CONFIG, design_goal_tiles=dummy_design_goals)
+    board = QuiltBoard(edge_setting=board_config, design_goal_tiles=dummy_design_goals)
 
     # Get all pattern values for positions 0-48
     all_colors = list(Color)

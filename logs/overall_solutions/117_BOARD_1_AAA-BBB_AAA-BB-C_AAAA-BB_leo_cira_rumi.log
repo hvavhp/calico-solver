@@ -1,0 +1,101 @@
+================================================================================
+CALICO COMBINED SOLVER RESULTS
+================================================================================
+Board: BOARD_1
+Design Goals: AAA-BBB -> AAA-BB-C -> AAAA-BB
+Cats: leo, cira, rumi
+Timestamp: 2025-09-07 10:19:11
+================================================================================
+
+CONFIGURATION COMPARISON TABLE
+================================================================================
+#   Configuration                       Status       Score      Best  
+----------------------------------------------------------------------
+1   No missing (complete)               OPTIMAL      117        YES   
+2   Missing pattern for goal 1          OPTIMAL      116              
+3   Missing pattern for goal 2          OPTIMAL      117        YES   
+4   Missing pattern for goal 3          OPTIMAL      114              
+5   Missing color for goal 1            OPTIMAL      113              
+6   Missing color for goal 2            OPTIMAL      113              
+7   Missing color for goal 3            OPTIMAL      112              
+
+================================================================================
+
+BEST CONFIGURATION DETAILS
+================================================================================
+Status: OPTIMAL
+Total Objective Value: 117
+Raw Objective Value: 600000079.0
+Base Score (% 100000): 79
+Design Goals Score: 38
+Solve Time: 203.0950218s
+
+DETAILED RESULTS:
+------------------------------------------------------------
+DESIGN GOALS RESULTS:
+----------------------------------------
+Total Design Goals Score: 38
+
+  Goal 1 (AAA-BBB): 13 points - COMPLETE (both pattern and color)
+  Goal 2 (AAA-BB-C): 11 points - COMPLETE (both pattern and color)
+  Goal 3 (AAAA-BB): 14 points - COMPLETE (both pattern and color)
+
+CATS RESULTS:
+----------------------------------------
+Cats Objective: 46
+Patches Selected: 6
+  cira: 1 patches, weight 9
+    Patch 1: [15, 22, 29, 36, 37, 44] (weight 9) - Pattern: FLOWERS
+  leo: 2 patches, weight 22
+    Patch 1: [1, 8, 16, 23, 31] (weight 11) - Pattern: STRIPES
+    Patch 2: [4, 11, 19, 26, 34] (weight 11) - Pattern: QUATREFOIL
+  rumi: 3 patches, weight 15
+    Patch 1: [3, 10, 18] (weight 5) - Pattern: FERNS
+    Patch 2: [32, 38, 45] (weight 5) - Pattern: FERNS
+    Patch 3: [33, 39, 46] (weight 5) - Pattern: VINES
+
+BUTTONS RESULTS:
+----------------------------------------
+Buttons Objective: 11
+K-consistent Components: 10
+Rainbow Bonus: Yes
+Representative Components:
+  Component 1: Subset 21 with PINK
+    Tiles (absolute positions): 16, 23, 31
+  Component 2: Subset 33 with YELLOW
+    Tiles (absolute positions): 24, 18, 32
+  Component 3: Subset 78 with GREEN
+    Tiles (absolute positions): 15, 22
+  Component 4: Subset 80 with NAVY
+    Tiles (absolute positions): 39, 40
+  Component 5: Subset 81 with YELLOW
+    Tiles (absolute positions): 8, 9
+  Component 6: Subset 84 with PINK
+    Tiles (absolute positions): 29, 36
+  Component 7: Subset 86 with PINK
+    Tiles (absolute positions): 10, 11
+  Component 8: Subset 92 with PURPLE
+    Tiles (absolute positions): 26, 33
+  Component 9: Subset 95 with BLUE
+    Tiles (absolute positions): 12, 19
+  Component 10: Subset 101 with GREEN
+    Tiles (absolute positions): 37, 38
+
+QUILT BOARD SOLUTION:
+------------------------------------------------------------
+Calico Quilt Board (7x7 Hexagonal)
+Legend: [Color][Pattern] | G1,G2,G3=Design Goals | ---=Empty | Edge tiles shown
+Colors: B=Blue, G=Green, Y=Yellow, N=Navy, P=Purple, K=Pink
+Note: Odd rows (1,3,5) are shifted right to show hexagonal layout
+
+K🌿   Y▣    N🌿   K🌾   P❋    Y✿    G▣   (row 0)
+   G✿    Y▣    Y▣    K🌾   K❋    B▣    B●   (row 1)
+B❋    G✿    K▣    D1    Y🌾   B❋    P🌿  (row 2)
+   N🌾   G✿    K▣    Y🌾   D2    P❋    Y🌾  (row 3)
+P▣    K✿    D3    K▣    Y🌾   P🌿   G❋   (row 4)
+   Y●    K✿    G✿    G🌾   N🌿   N✿    B✿   (row 5)
+K✿    N❋    K✿    B🌾   G🌿   K●    N▣   (row 6)
+
+(0)  (1)  (2)  (3)  (4)  (5)  (6)   (columns)
+
+================================================================================

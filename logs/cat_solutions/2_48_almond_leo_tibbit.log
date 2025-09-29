@@ -1,0 +1,16 @@
+
+=== SOLUTION SUMMARY ===
+Cats: almond, leo, tibbit
+Board: 2
+Solution status: 4
+Raw objective value: 600000048.0
+Actual score: 48
+Number of chosen patches: 6
+
+Chosen patch details:
+  Index 25: [1, 8, 16, 23, 31] (weight 11) - Edge patterns: VINES
+  Index 32: [9, 10, 11, 12, 13] (weight 11) - Edge patterns: FLOWERS
+  Index 39: [36, 37, 38, 39, 40] (weight 11)
+  Index 206: [15, 21, 22, 29] (weight 5) - Edge patterns: STRIPES
+  Index 227: [18, 19, 20, 24] (weight 5) - Edge patterns: FERNS
+  Index 310: [26, 27, 32, 33] (weight 5) - Edge patterns: STRIPES

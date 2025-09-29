@@ -1,0 +1,97 @@
+================================================================================
+CALICO COMBINED SOLVER RESULTS
+================================================================================
+Board: BOARD_1
+Design Goals: AAA-BBB -> AAA-BB-C -> AA-BB-CC
+Cats: gwenivere, cira, rumi
+Timestamp: 2025-09-08 09:57:27
+================================================================================
+
+CONFIGURATION COMPARISON TABLE
+================================================================================
+Note: Missing color configurations were skipped due to optimal solution with max button score.
+Only configurations 1-4 (no missing + missing patterns) were tested.
+
+#   Configuration                       Status       Score      Best  
+----------------------------------------------------------------------
+1   No missing (complete)               FEASIBLE     113        YES   
+2   Missing pattern for goal 1          FEASIBLE     107              
+3   Missing color for goal 1            FEASIBLE     108              
+
+================================================================================
+
+BEST CONFIGURATION DETAILS
+================================================================================
+Status: FEASIBLE
+Total Objective Value: 113
+Raw Objective Value: 600000078.0
+Base Score (% 100000): 78
+Design Goals Score: 35
+Solve Time: 602.078943558s
+
+DETAILED RESULTS:
+------------------------------------------------------------
+DESIGN GOALS RESULTS:
+----------------------------------------
+Total Design Goals Score: 35
+
+  Goal 1 (AAA-BBB): 13 points - COMPLETE (both pattern and color)
+  Goal 2 (AAA-BB-C): 11 points - COMPLETE (both pattern and color)
+  Goal 3 (AA-BB-CC): 11 points - COMPLETE (both pattern and color)
+
+CATS RESULTS:
+----------------------------------------
+Cats Objective: 48
+Patches Selected: 6
+  gwenivere: 3 patches, weight 33
+    Patch 1: [2, 8, 9, 15, 16, 22, 23] (weight 11) - Pattern: VINES
+    Patch 2: [3, 10, 18, 24, 31, 37, 45] (weight 11) - Pattern: FERNS
+    Patch 3: [12, 20, 26, 32, 33, 38, 46] (weight 11) - Pattern: VINES
+  rumi: 3 patches, weight 15
+    Patch 1: [4, 11, 19] (weight 5) - Pattern: QUATREFOIL
+    Patch 2: [29, 36, 44] (weight 5) - Pattern: FLOWERS
+    Patch 3: [39, 40, 41] (weight 5) - Pattern: FLOWERS
+
+BUTTONS RESULTS:
+----------------------------------------
+Buttons Objective: 10
+K-consistent Components: 9
+Rainbow Bonus: Yes
+Representative Components:
+  Component 1: Subset 24 with GREEN
+    Tiles (absolute positions): 23, 24, 31
+  Component 2: Subset 70 with NAVY
+    Tiles (absolute positions): 18, 19, 26
+  Component 3: Subset 76 with BLUE
+    Tiles (absolute positions): 8, 15
+  Component 4: Subset 79 with GREEN
+    Tiles (absolute positions): 33, 40
+  Component 5: Subset 83 with NAVY
+    Tiles (absolute positions): 9, 16
+  Component 6: Subset 85 with PINK
+    Tiles (absolute positions): 36, 37
+  Component 7: Subset 88 with PURPLE
+    Tiles (absolute positions): 11, 12
+  Component 8: Subset 96 with YELLOW
+    Tiles (absolute positions): 22, 29
+  Component 9: Subset 97 with PINK
+    Tiles (absolute positions): 32, 39
+
+QUILT BOARD SOLUTION:
+------------------------------------------------------------
+Calico Quilt Board (7x7 Hexagonal)
+Legend: [Color][Pattern] | G1,G2,G3=Design Goals | ---=Empty | Edge tiles shown
+Colors: B=Blue, G=Green, Y=Yellow, N=Navy, P=Purple, K=Pink
+Note: Odd rows (1,3,5) are shifted right to show hexagonal layout
+
+K🌿   Y▣    N🌿   K🌾   P❋    Y✿    G▣   (row 0)
+   G✿    B🌿   N🌿   G🌾   P❋    P🌿   B●   (row 1)
+B❋    B🌿   N🌿   D1    N🌾   N❋    P🌿  (row 2)
+   N🌾   Y🌿   G🌿   G🌾   D2    N🌿   Y🌾  (row 3)
+P▣    Y✿    D3    G🌾   K🌿   G🌿   G❋   (row 4)
+   Y●    K✿    K🌾   P🌿   K✿    G✿    B✿   (row 5)
+K✿    N❋    K✿    B🌾   G🌿   K●    N▣   (row 6)
+
+(0)  (1)  (2)  (3)  (4)  (5)  (6)   (columns)
+
+================================================================================

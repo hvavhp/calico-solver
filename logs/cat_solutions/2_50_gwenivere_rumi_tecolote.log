@@ -1,0 +1,18 @@
+
+=== SOLUTION SUMMARY ===
+Cats: gwenivere, rumi, tecolote
+Board: 2
+Solution status: 4
+Raw objective value: 600000050.0
+Actual score: 50
+Number of chosen patches: 8
+
+Chosen patch details:
+  Index 375: [3, 9, 16, 21, 22, 23, 29] (weight 11) - Edge patterns: STRIPES
+  Index 4198: [2, 8, 15] (weight 5) - Edge patterns: FERNS
+  Index 4218: [18, 19, 20] (weight 5) - Edge patterns: FERNS
+  Index 4233: [31, 38, 46] (weight 5) - Edge patterns: FERNS
+  Index 4238: [33, 40, 48] (weight 5) - Edge patterns: VINES
+  Index 4239: [35, 36, 37] (weight 5) - Edge patterns: VINES
+  Index 4253: [10, 11, 12, 13] (weight 7) - Edge patterns: FLOWERS
+  Index 4263: [24, 32, 39, 47] (weight 7) - Edge patterns: FLOWERS

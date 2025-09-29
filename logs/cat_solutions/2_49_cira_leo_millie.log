@@ -1,0 +1,15 @@
+
+=== SOLUTION SUMMARY ===
+Cats: cira, leo, millie
+Board: 2
+Solution status: 4
+Raw objective value: 600000049.0
+Actual score: 49
+Number of chosen patches: 5
+
+Chosen patch details:
+  Index 203: [4, 9, 10, 11, 18, 24] (weight 9) - Edge patterns: QUATREFOIL
+  Index 861: [12, 13, 19, 26, 32, 33] (weight 9) - Edge patterns: FLOWERS
+  Index 920: [14, 15, 22, 29, 36, 44] (weight 9) - Edge patterns: QUATREFOIL
+  Index 1882: [1, 8, 16, 23, 31] (weight 11) - Edge patterns: VINES
+  Index 1897: [37, 38, 39, 40, 41] (weight 11) - Edge patterns: DOTS

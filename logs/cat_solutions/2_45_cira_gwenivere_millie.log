@@ -1,0 +1,15 @@
+
+=== SOLUTION SUMMARY ===
+Cats: cira, gwenivere, millie
+Board: 2
+Solution status: 4
+Raw objective value: 600000045.0
+Actual score: 45
+Number of chosen patches: 5
+
+Chosen patch details:
+  Index 1245: [18, 24, 32, 38, 39, 46] (weight 9) - Edge patterns: FERNS
+  Index 1933: [1, 8, 15, 22, 29, 35, 36] (weight 11) - Edge patterns: VINES
+  Index 2277: [3, 9, 16, 23, 31, 37, 45] (weight 11) - Edge patterns: STRIPES
+  Index 2684: [6, 12, 19, 26, 33, 40, 48] (weight 11) - Edge patterns: VINES
+  Index 6093: [4, 10, 11] (weight 3) - Edge patterns: QUATREFOIL

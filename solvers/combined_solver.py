@@ -12,7 +12,9 @@ Parameters:
 - Board configuration
 """
 
+import multiprocessing
 from datetime import datetime
+from functools import wraps
 
 from ortools.sat.python import cp_model
 
@@ -25,6 +27,61 @@ from solvers.buttons_solver import ButtonsModelComponents, add_buttons_constrain
 from solvers.cats_modeler import CatsModelComponents, add_cats_constraints, is_valid_cat_combination
 from solvers.restructured_design_goals_solver import DesignGoalsModel
 from solvers.restructured_design_goals_solver import build_model as design_goals_build_model
+
+# Global semaphore for limiting concurrent solve_combined_model instances across subprocesses
+_solver_semaphore = None
+_solver_concurrency_limit = None
+
+
+def configure_solver_concurrency_limit(limit: int):
+    """
+    Configure the maximum number of concurrent solve_combined_model instances.
+
+    Args:
+        limit: Maximum number of solve_combined_model instances that can run simultaneously
+               across all subprocesses. Should be much less than max_concurrency.
+    """
+    global _solver_semaphore, _solver_concurrency_limit
+    _solver_concurrency_limit = limit
+    _solver_semaphore = multiprocessing.Semaphore(limit)
+    print(f"Configured solver concurrency limit: {limit}")
+
+
+def _get_solver_semaphore():
+    """Get the global solver semaphore, creating it with a default limit if not configured."""
+    global _solver_semaphore, _solver_concurrency_limit
+    if _solver_semaphore is None:
+        # Default to 1/4 of CPU count, minimum of 2
+        default_limit = max(2, multiprocessing.cpu_count() // 4)
+        configure_solver_concurrency_limit(default_limit)
+    return _solver_semaphore
+
+
+def solver_concurrency_lock(func):
+    """
+    Decorator to limit concurrent execution of solve_combined_model instances across subprocesses.
+
+    This ensures that only a limited number of solve_combined_model instances can run
+    simultaneously, preventing resource exhaustion.
+    """
+
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        semaphore = _get_solver_semaphore()
+        print(f"Acquiring solver lock... (limit: {_solver_concurrency_limit})")
+
+        # Acquire semaphore to limit concurrent instances
+        with semaphore:
+            print("Solver lock acquired - starting solve_combined_model")
+            try:
+                result = func(*args, **kwargs)
+                print("solve_combined_model completed - releasing lock")
+                return result
+            except Exception as e:
+                print(f"solve_combined_model failed - releasing lock: {e}")
+                raise
+
+    return wrapper
 
 
 class CombinedModelComponents:
@@ -207,6 +264,7 @@ def calculate_design_goals_score(
     return total_score
 
 
+@solver_concurrency_lock
 def solve_combined_model(
     combined_components: CombinedModelComponents,
     time_limit_sec: float = 300.0,
@@ -658,7 +716,10 @@ def save_combined_result_to_log(
 
 
 def run_optimization_for_config(
-    design_goal_tiles: tuple, cat_names: tuple, board_setting: EdgeTileSettings = EdgeTileSettings.BOARD_1
+    design_goal_tiles: tuple,
+    cat_names: tuple,
+    board_setting: EdgeTileSettings = EdgeTileSettings.BOARD_1,
+    core_per_solver: int = 8,
 ) -> tuple:
     """
     Run the combined solver with 7 different missing_pattern/missing_color configurations.
@@ -667,6 +728,7 @@ def run_optimization_for_config(
         design_goal_tiles: Tuple of 3 DesignGoalTile objects
         cat_names: Tuple of 3 cat name strings
         board_setting: Board edge configuration
+        core_per_solver: Number of CPU cores to use per solver instance (defaults to 8)
 
     Returns:
         Tuple of (all_results, best_result, best_config)
@@ -674,8 +736,18 @@ def run_optimization_for_config(
     print("Running combined solver with 7 different configurations...")
     print("=" * 80)
 
+    # Check which design goal tiles should skip missing pattern/color runs
+    skip_design_goals = set()
+    skip_tile_names = ["AA-BB-CC", "AAA-BB-C", "AA-BB-C-D"]  # THREE_PAIRS, THREE_TWO_ONE, TWO_TWO_ONE_ONE
+    # skip_tile_names = []
+
+    for i, tile in enumerate(design_goal_tiles, 1):
+        if tile.config_name in skip_tile_names:
+            skip_design_goals.add(i)
+            print(f"Design goal {i} ({tile.config_name}) will skip missing pattern/color runs")
+
     # Define 7 configurations to test
-    configurations = [
+    all_configurations = [
         {"missing_pattern": None, "missing_color": None, "name": "No missing (complete)"},
         {"missing_pattern": 1, "missing_color": None, "name": "Missing pattern for goal 1"},
         {"missing_pattern": 2, "missing_color": None, "name": "Missing pattern for goal 2"},
@@ -684,6 +756,28 @@ def run_optimization_for_config(
         {"missing_pattern": None, "missing_color": 2, "name": "Missing color for goal 2"},
         {"missing_pattern": None, "missing_color": 3, "name": "Missing color for goal 3"},
     ]
+
+    # Filter out configurations for design goals that should be skipped
+    configurations = []
+    for config in all_configurations:
+        should_skip = False
+
+        # Skip if this config targets a design goal that should be skipped
+        if config["missing_pattern"] in skip_design_goals:
+            print(
+                f"Skipping configuration: {config['name']} "
+                f"(design goal {config['missing_pattern']} should skip missing pattern/color)"
+            )
+            should_skip = True
+        elif config["missing_color"] in skip_design_goals:
+            print(
+                f"Skipping configuration: {config['name']} "
+                f"(design goal {config['missing_color']} should skip missing pattern/color)"
+            )
+            should_skip = True
+
+        if not should_skip:
+            configurations.append(config)
 
     # Track if we should skip missing color configurations
     skip_missing_color = False
@@ -701,7 +795,7 @@ def run_optimization_for_config(
             print(f"\nSkipping Configuration {i}/7: {config['name']} (already found optimal with max button score)")
             continue
 
-        total_configs = 7 if not skip_missing_color else 4
+        total_configs = len(configurations) if not skip_missing_color else 4
         print(f"\nConfiguration {i}/{total_configs}: {config['name']}")
         print(f"missing_pattern: {config['missing_pattern']}, missing_color: {config['missing_color']}")
         print("-" * 60)
@@ -714,7 +808,7 @@ def run_optimization_for_config(
                 board_setting=board_setting,
                 cats_weight=1.0,
                 buttons_weight=3.0,
-                time_limit_s=300.0,
+                time_limit_s=1000.0,
                 missing_pattern=config["missing_pattern"],
                 missing_color=config["missing_color"],
             )
@@ -722,8 +816,8 @@ def run_optimization_for_config(
             # Solve model
             result = solve_combined_model(
                 combined_components,
-                time_limit_sec=300.0,
-                workers=8,
+                time_limit_sec=1000.0,
+                workers=core_per_solver,
                 missing_pattern=config["missing_pattern"],
                 missing_color=config["missing_color"],
             )
@@ -752,13 +846,13 @@ def run_optimization_for_config(
                 # Print detailed solution for this configuration
                 print_combined_solution(combined_components, result, config["missing_pattern"], config["missing_color"])
 
-                # Check if this is the first configuration (no missing) with optimal solution and max button score
-                if (
-                    i == 1 and result.get("status") == "OPTIMAL" and result.get("buttons_objective_value", 0) >= 11
-                ):  # Max button score is 11 patterns * 3 = 33
-                    skip_missing_color = True
-                    print("*** OPTIMAL SOLUTION WITH MAXIMUM BUTTON SCORE FOUND! ***")
-                    print("*** Skipping missing color configurations as they cannot improve the score ***")
+                # # Check if this is the first configuration (no missing) with optimal solution and max button score
+                # if (
+                #     i == 1 and result.get("status") == "OPTIMAL" and result.get("buttons_objective_value", 0) >= 11
+                # ):  # Max button score is 11 patterns * 3 = 33
+                #     skip_missing_color = True
+                #     print("*** OPTIMAL SOLUTION WITH MAXIMUM BUTTON SCORE FOUND! ***")
+                #     print("*** Skipping missing color configurations as they cannot improve the score ***")
             else:
                 print("No solution found for this configuration")
 
@@ -832,7 +926,7 @@ def main():
     cat_names = ("leo", "cira", "rumi")  # One from each difficulty group
     board_setting = EdgeTileSettings.BOARD_1
 
-    return run_optimization_for_config(design_goals, cat_names, board_setting)
+    return run_optimization_for_config(design_goals, cat_names, board_setting, core_per_solver=8)
 
 
 if __name__ == "__main__":

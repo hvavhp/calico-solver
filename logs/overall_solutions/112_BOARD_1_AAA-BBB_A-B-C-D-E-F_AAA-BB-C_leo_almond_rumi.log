@@ -1,0 +1,99 @@
+================================================================================
+CALICO COMBINED SOLVER RESULTS
+================================================================================
+Board: BOARD_1
+Design Goals: AAA-BBB -> A-B-C-D-E-F -> AAA-BB-C
+Cats: leo, almond, rumi
+Timestamp: 2025-09-08 13:34:27
+================================================================================
+
+CONFIGURATION COMPARISON TABLE
+================================================================================
+Note: Missing color configurations were skipped due to optimal solution with max button score.
+Only configurations 1-4 (no missing + missing patterns) were tested.
+
+#   Configuration                       Status       Score      Best  
+----------------------------------------------------------------------
+1   No missing (complete)               OPTIMAL      111              
+2   Missing pattern for goal 1          OPTIMAL      106              
+3   Missing pattern for goal 2          OPTIMAL      112        YES   
+4   Missing color for goal 1            OPTIMAL      109              
+5   Missing color for goal 2            OPTIMAL      109              
+
+================================================================================
+
+BEST CONFIGURATION DETAILS
+================================================================================
+Status: OPTIMAL
+Total Objective Value: 112
+Raw Objective Value: 600000078.0
+Base Score (% 100000): 78
+Design Goals Score: 34
+Solve Time: 97.73323379s
+
+DETAILED RESULTS:
+------------------------------------------------------------
+DESIGN GOALS RESULTS:
+----------------------------------------
+Total Design Goals Score: 34
+
+  Goal 1 (AAA-BBB): 13 points - COMPLETE (both pattern and color)
+  Goal 2 (A-B-C-D-E-F): 10 points - PARTIAL (missing pattern)
+  Goal 3 (AAA-BB-C): 11 points - COMPLETE (both pattern and color)
+
+CATS RESULTS:
+----------------------------------------
+Cats Objective: 48
+Patches Selected: 6
+  leo: 3 patches, weight 33
+    Patch 1: [9, 16, 22, 29, 35] (weight 11) - Pattern: DOTS
+    Patch 2: [11, 18, 24, 31, 37] (weight 11) - Pattern: VINES
+    Patch 3: [20, 26, 33, 39, 46] (weight 11) - Pattern: VINES
+  rumi: 3 patches, weight 15
+    Patch 1: [6, 12, 19] (weight 5) - Pattern: STRIPES
+    Patch 2: [8, 15, 21] (weight 5) - Pattern: FERNS
+    Patch 3: [32, 38, 45] (weight 5) - Pattern: FERNS
+
+BUTTONS RESULTS:
+----------------------------------------
+Buttons Objective: 10
+K-consistent Components: 9
+Rainbow Bonus: Yes
+Representative Components:
+  Component 1: Subset 6 with PINK
+    Tiles (absolute positions): 15, 22, 29
+  Component 2: Subset 15 with YELLOW
+    Tiles (absolute positions): 8, 16, 23
+  Component 3: Subset 40 with PINK
+    Tiles (absolute positions): 24, 31, 38
+  Component 4: Subset 79 with NAVY
+    Tiles (absolute positions): 33, 40
+  Component 5: Subset 82 with PINK
+    Tiles (absolute positions): 9, 10
+  Component 6: Subset 85 with BLUE
+    Tiles (absolute positions): 36, 37
+  Component 7: Subset 89 with YELLOW
+    Tiles (absolute positions): 11, 18
+  Component 8: Subset 95 with PURPLE
+    Tiles (absolute positions): 12, 19
+  Component 9: Subset 97 with GREEN
+    Tiles (absolute positions): 32, 39
+
+QUILT BOARD SOLUTION:
+------------------------------------------------------------
+Calico Quilt Board (7x7 Hexagonal)
+Legend: [Color][Pattern] | G1,G2,G3=Design Goals | ---=Empty | Edge tiles shown
+Colors: B=Blue, G=Green, Y=Yellow, N=Navy, P=Purple, K=Pink
+Note: Odd rows (1,3,5) are shifted right to show hexagonal layout
+
+K🌿   Y▣    N🌿   K🌾   P❋    Y✿    G▣   (row 0)
+   G✿    Y🌾   K●    K🌿   Y🌿   P▣    B●   (row 1)
+B❋    K🌾   Y●    D1    Y🌿   P▣    P🌿  (row 2)
+   N🌾   K●    Y●    K🌿   D2    B🌿   Y🌾  (row 3)
+P▣    K●    D3    K🌿   G🌾   N🌿   G❋   (row 4)
+   Y●    B▣    B🌿   K🌾   G🌿   N❋    B✿   (row 5)
+K✿    N❋    K✿    B🌾   G🌿   K●    N▣   (row 6)
+
+(0)  (1)  (2)  (3)  (4)  (5)  (6)   (columns)
+
+================================================================================

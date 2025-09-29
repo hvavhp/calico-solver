@@ -1,0 +1,101 @@
+================================================================================
+CALICO COMBINED SOLVER RESULTS
+================================================================================
+Board: BOARD_1
+Design Goals: AAA-BB-C -> AAAA-BB -> AAA-BBB
+Cats: leo, almond, tibbit
+Timestamp: 2025-09-08 16:41:53
+================================================================================
+
+CONFIGURATION COMPARISON TABLE
+================================================================================
+Note: Missing color configurations were skipped due to optimal solution with max button score.
+Only configurations 1-4 (no missing + missing patterns) were tested.
+
+#   Configuration                       Status       Score      Best  
+----------------------------------------------------------------------
+1   No missing (complete)               OPTIMAL      114        YES   
+2   Missing pattern for goal 2          OPTIMAL      111              
+3   Missing pattern for goal 3          OPTIMAL      111              
+4   Missing color for goal 2            OPTIMAL      108              
+5   Missing color for goal 3            OPTIMAL      109              
+
+================================================================================
+
+BEST CONFIGURATION DETAILS
+================================================================================
+Status: OPTIMAL
+Total Objective Value: 114
+Raw Objective Value: 600000076.0
+Base Score (% 100000): 76
+Design Goals Score: 38
+Solve Time: 273.380913486s
+
+DETAILED RESULTS:
+------------------------------------------------------------
+DESIGN GOALS RESULTS:
+----------------------------------------
+Total Design Goals Score: 38
+
+  Goal 1 (AAA-BB-C): 11 points - COMPLETE (both pattern and color)
+  Goal 2 (AAAA-BB): 14 points - COMPLETE (both pattern and color)
+  Goal 3 (AAA-BBB): 13 points - COMPLETE (both pattern and color)
+
+CATS RESULTS:
+----------------------------------------
+Cats Objective: 43
+Patches Selected: 5
+  almond: 3 patches, weight 27
+    Patch 1: [7, 8, 9, 15, 16] (weight 9) - Pattern: FLOWERS
+    Patch 2: [10, 11, 12, 18, 19] (weight 9) - Pattern: FERNS
+    Patch 3: [31, 32, 37, 38, 45] (weight 9) - Pattern: FERNS
+  leo: 1 patches, weight 11
+    Patch 1: [20, 26, 33, 39, 46] (weight 11) - Pattern: VINES
+  tibbit: 1 patches, weight 5
+    Patch 1: [22, 23, 28, 29] (weight 5) - Pattern: STRIPES
+
+BUTTONS RESULTS:
+----------------------------------------
+Buttons Objective: 11
+K-consistent Components: 10
+Rainbow Bonus: Yes
+Representative Components:
+  Component 1: Subset 31 with PURPLE
+    Tiles (absolute positions): 23, 24, 18
+  Component 2: Subset 78 with BLUE
+    Tiles (absolute positions): 15, 22
+  Component 3: Subset 80 with PINK
+    Tiles (absolute positions): 39, 40
+  Component 4: Subset 82 with NAVY
+    Tiles (absolute positions): 9, 10
+  Component 5: Subset 84 with PURPLE
+    Tiles (absolute positions): 29, 36
+  Component 6: Subset 88 with YELLOW
+    Tiles (absolute positions): 11, 12
+  Component 7: Subset 91 with GREEN
+    Tiles (absolute positions): 8, 16
+  Component 8: Subset 92 with PURPLE
+    Tiles (absolute positions): 26, 33
+  Component 9: Subset 100 with BLUE
+    Tiles (absolute positions): 37, 31
+  Component 10: Subset 105 with GREEN
+    Tiles (absolute positions): 38, 32
+
+QUILT BOARD SOLUTION:
+------------------------------------------------------------
+Calico Quilt Board (7x7 Hexagonal)
+Legend: [Color][Pattern] | G1,G2,G3=Design Goals | ---=Empty | Edge tiles shown
+Colors: B=Blue, G=Green, Y=Yellow, N=Navy, P=Purple, K=Pink
+Note: Odd rows (1,3,5) are shifted right to show hexagonal layout
+
+K🌿   Y▣    N🌿   K🌾   P❋    Y✿    G▣   (row 0)
+   G✿    G✿    N✿    N🌾   Y🌾   Y🌾   B●   (row 1)
+B❋    B✿    G✿    D1    P🌾   G🌾   P🌿  (row 2)
+   N🌾   B▣    P▣    P🌾   D2    P🌿   Y🌾  (row 3)
+P▣    P▣    D3    B🌾   G🌾   P🌿   G❋   (row 4)
+   Y●    P🌾   B🌾   G🌾   K🌿   K🌿   B✿   (row 5)
+K✿    N❋    K✿    B🌾   G🌿   K●    N▣   (row 6)
+
+(0)  (1)  (2)  (3)  (4)  (5)  (6)   (columns)
+
+================================================================================

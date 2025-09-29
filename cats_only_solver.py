@@ -477,7 +477,7 @@ def main():
     tasks = []
     current_idx = 0
     for cat_combo in valid_combinations:
-        for board_idx in range(1, 2):
+        for board_idx in range(2, 3):
             current_idx += 1
             tasks.append((cat_combo, board_idx, log_dir, current_idx, len(valid_combinations) * 4))
 

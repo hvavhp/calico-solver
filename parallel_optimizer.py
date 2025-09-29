@@ -10,15 +10,16 @@ for each configuration.
 import concurrent.futures
 import glob
 import json
+import multiprocessing
 from datetime import datetime
 from pathlib import Path
 
 from config_models import OptimizationConfiguration
 from core.enums.edge_tile_settings import EdgeTileSettings
-from solvers.combined_solver import run_optimization_for_config
+from solvers.combined_solver import configure_solver_concurrency_limit, run_optimization_for_config
 
 
-def run_single_configuration(config: OptimizationConfiguration, config_index: int) -> dict:
+def run_single_configuration(config: OptimizationConfiguration, config_index: int, core_per_solver: int = 8) -> dict:
     """
     Run optimization for a single configuration.
 
@@ -28,6 +29,7 @@ def run_single_configuration(config: OptimizationConfiguration, config_index: in
     Args:
         config: The optimization configuration to run
         config_index: Index of this configuration in the batch (for logging)
+        core_per_solver: Number of CPU cores to use per solver instance (defaults to 8)
 
     Returns:
         Dictionary containing the best result and metadata
@@ -43,10 +45,12 @@ def run_single_configuration(config: OptimizationConfiguration, config_index: in
         # Convert configuration to format expected by combined solver
         design_goal_tiles = config.get_design_goal_tiles()
         cat_names = tuple(config.cats)
-        board_setting = EdgeTileSettings.BOARD_1  # Default board setting
+        board_setting = EdgeTileSettings.BOARD_2  # Default board setting
 
         # Use the existing combined solver logic
-        all_results, best_result, best_config = run_optimization_for_config(design_goal_tiles, cat_names, board_setting)
+        all_results, best_result, best_config = run_optimization_for_config(
+            design_goal_tiles, cat_names, board_setting, core_per_solver
+        )
 
         if best_result is not None:
             # Find the log filename from the combined solver (it should have been created)
@@ -96,7 +100,7 @@ def check_existing_log_file(config: OptimizationConfiguration) -> str | None:
     design_goal_tiles = config.get_design_goal_tiles()
     design_goal_names = [tile.config_name for tile in design_goal_tiles]
 
-    board_name = "BOARD_1"  # Default board setting
+    board_name = "BOARD_2"  # Default board setting
     design_goal_str = "_".join(design_goal_names)
     cats_str = "_".join(config.cats)
 
@@ -136,17 +140,36 @@ def filter_existing_configurations(
     return configurations_to_run, skipped_configurations
 
 
-def run_parallel_optimization(json_file_path: str, max_concurrency: int = 4) -> list[dict]:
+def run_parallel_optimization(
+    json_file_path: str,
+    max_concurrency: int = None,
+    solver_concurrency: int = None,
+    core_per_solver: int = 8,
+) -> list[dict]:
     """
     Run optimization for multiple configurations in parallel.
 
     Args:
         json_file_path: Path to JSON file containing list of OptimizationConfiguration objects
-        max_concurrency: Maximum number of configurations to run simultaneously
+        max_concurrency: Maximum number of configurations to run simultaneously (defaults to CPU count)
+        solver_concurrency: Maximum number of solve_combined_model instances to run simultaneously
+                           (defaults to max_concurrency // 3, should be much less than max_concurrency)
+        core_per_solver: Maximum number of cores per solve_combined_model instance (default: 8)
 
     Returns:
         List of result dictionaries for each configuration
     """
+    # Set default concurrency to CPU count if not specified
+    if max_concurrency is None:
+        max_concurrency = multiprocessing.cpu_count()
+
+    # Set default solver concurrency to much less than max_concurrency
+    if solver_concurrency is None:
+        solver_concurrency = max(1, max_concurrency // 3)
+
+    # Configure the solver concurrency limit globally
+    configure_solver_concurrency_limit(solver_concurrency)
+
     # Read and validate configurations
     print(f"Loading configurations from: {json_file_path}")
 
@@ -187,7 +210,9 @@ def run_parallel_optimization(json_file_path: str, max_concurrency: int = 4) -> 
             )
         return results
 
-    print(f"Max concurrency: {max_concurrency}")
+    print(f"Max process concurrency: {max_concurrency}")
+    print(f"Solver instance concurrency: {solver_concurrency}")
+    print(f"Cores per solver instance: {core_per_solver}")
     print(f"Starting parallel optimization at {datetime.now()}")
 
     # Run configurations in parallel (only those that need to be run)
@@ -207,15 +232,22 @@ def run_parallel_optimization(json_file_path: str, max_concurrency: int = 4) -> 
             }
         )
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max_concurrency) as executor:
-        # Submit only configurations that need to be run
-        future_to_config = {
-            executor.submit(run_single_configuration, config, configurations.index(config)): (
-                config,
-                configurations.index(config),
-            )
-            for config in configurations_to_run
-        }
+    with concurrent.futures.ProcessPoolExecutor(max_workers=max_concurrency) as executor:
+        future_to_config = {}
+        for _i, config in enumerate(configurations_to_run):
+            # if _i < max_concurrency:
+            #     time.sleep(20)
+            future = executor.submit(run_single_configuration, config, configurations.index(config), core_per_solver)
+            future_to_config[future] = (config, configurations.index(config))
+
+        # # Submit only configurations that need to be run
+        # future_to_config = {
+        #     executor.submit(run_single_configuration, config, configurations.index(config)): (
+        #         config,
+        #         configurations.index(config),
+        #     )
+        #     for config in configurations_to_run
+        # }
 
         # Collect results as they complete
         for future in concurrent.futures.as_completed(future_to_config):
@@ -287,14 +319,34 @@ def main():
         "--concurrency",
         "-c",
         type=int,
-        default=4,
-        help="Maximum number of configurations to run in parallel (default: 4)",
+        default=None,
+        help="Maximum number of configurations to run in parallel (default: CPU count)",
+    )
+    parser.add_argument(
+        "--solver-concurrency",
+        "-s",
+        type=int,
+        default=None,
+        help="Maximum number of solve_combined_model instances to run simultaneously "
+        "(default: concurrency // 3, should be much less than concurrency)",
+    )
+    parser.add_argument(
+        "--core-per-solver",
+        "-p",
+        type=int,
+        default=8,
+        help="Maximum number of cores per solve_combined_model instance (default: 8)",
     )
 
     args = parser.parse_args()
 
     try:
-        results = run_parallel_optimization(args.json_file, args.concurrency)
+        results = run_parallel_optimization(
+            args.json_file,
+            args.concurrency,
+            args.solver_concurrency,
+            args.core_per_solver,
+        )
 
         # Exit code based on results
         successful = sum(1 for r in results if r["success"])

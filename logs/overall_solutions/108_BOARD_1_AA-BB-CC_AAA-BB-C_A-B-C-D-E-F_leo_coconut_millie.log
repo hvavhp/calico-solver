@@ -1,0 +1,98 @@
+================================================================================
+CALICO COMBINED SOLVER RESULTS
+================================================================================
+Board: BOARD_1
+Design Goals: AA-BB-CC -> AAA-BB-C -> A-B-C-D-E-F
+Cats: leo, coconut, millie
+Timestamp: 2025-09-09 10:16:52
+================================================================================
+
+CONFIGURATION COMPARISON TABLE
+================================================================================
+Note: Missing color configurations were skipped due to optimal solution with max button score.
+Only configurations 1-4 (no missing + missing patterns) were tested.
+
+#   Configuration                       Status       Score      Best  
+----------------------------------------------------------------------
+1   No missing (complete)               OPTIMAL      106              
+2   Missing pattern for goal 3          OPTIMAL      108        YES   
+3   Missing color for goal 3            OPTIMAL      104              
+
+================================================================================
+
+BEST CONFIGURATION DETAILS
+================================================================================
+Status: OPTIMAL
+Total Objective Value: 108
+Raw Objective Value: 600000076.0
+Base Score (% 100000): 76
+Design Goals Score: 32
+Solve Time: 105.30957129100001s
+
+DETAILED RESULTS:
+------------------------------------------------------------
+DESIGN GOALS RESULTS:
+----------------------------------------
+Total Design Goals Score: 32
+
+  Goal 1 (AA-BB-CC): 11 points - COMPLETE (both pattern and color)
+  Goal 2 (AAA-BB-C): 11 points - COMPLETE (both pattern and color)
+  Goal 3 (A-B-C-D-E-F): 10 points - PARTIAL (missing pattern)
+
+CATS RESULTS:
+----------------------------------------
+Cats Objective: 46
+Patches Selected: 6
+  coconut: 3 patches, weight 21
+    Patch 1: [6, 12, 18, 19, 24] (weight 7) - Pattern: STRIPES
+    Patch 2: [21, 29, 36, 37, 45] (weight 7) - Pattern: FERNS
+    Patch 3: [26, 27, 33, 39, 40] (weight 7) - Pattern: FERNS
+  leo: 2 patches, weight 22
+    Patch 1: [7, 8, 9, 10, 11] (weight 11) - Pattern: FLOWERS
+    Patch 2: [16, 23, 31, 38, 46] (weight 11) - Pattern: VINES
+  millie: 1 patches, weight 3
+    Patch 1: [14, 15, 22] (weight 3) - Pattern: QUATREFOIL
+
+BUTTONS RESULTS:
+----------------------------------------
+Buttons Objective: 10
+K-consistent Components: 9
+Rainbow Bonus: Yes
+Representative Components:
+  Component 1: Subset 34 with PINK
+    Tiles (absolute positions): 23, 24, 32
+  Component 2: Subset 78 with NAVY
+    Tiles (absolute positions): 15, 22
+  Component 3: Subset 80 with NAVY
+    Tiles (absolute positions): 39, 40
+  Component 4: Subset 82 with PURPLE
+    Tiles (absolute positions): 9, 10
+  Component 5: Subset 89 with YELLOW
+    Tiles (absolute positions): 11, 18
+  Component 6: Subset 91 with YELLOW
+    Tiles (absolute positions): 8, 16
+  Component 7: Subset 92 with YELLOW
+    Tiles (absolute positions): 26, 33
+  Component 8: Subset 95 with GREEN
+    Tiles (absolute positions): 12, 19
+  Component 9: Subset 104 with BLUE
+    Tiles (absolute positions): 31, 38
+
+QUILT BOARD SOLUTION:
+------------------------------------------------------------
+Calico Quilt Board (7x7 Hexagonal)
+Legend: [Color][Pattern] | G1,G2,G3=Design Goals | ---=Empty | Edge tiles shown
+Colors: B=Blue, G=Green, Y=Yellow, N=Navy, P=Purple, K=Pink
+Note: Odd rows (1,3,5) are shifted right to show hexagonal layout
+
+K🌿   Y▣    N🌿   K🌾   P❋    Y✿    G▣   (row 0)
+   G✿    Y✿    P✿    P✿    Y✿    G▣    B●   (row 1)
+B❋    N❋    Y🌿   D1    Y▣    G▣    P🌿  (row 2)
+   N🌾   N❋    K🌿   K▣    D2    Y🌾   Y🌾  (row 3)
+P▣    Y🌾   D3    B🌿   K●    Y🌾   G❋   (row 4)
+   Y●    G🌾   P🌾   B🌿   N🌾   N🌾   B✿   (row 5)
+K✿    N❋    K✿    B🌾   G🌿   K●    N▣   (row 6)
+
+(0)  (1)  (2)  (3)  (4)  (5)  (6)   (columns)
+
+================================================================================

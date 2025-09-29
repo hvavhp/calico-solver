@@ -1,0 +1,15 @@
+
+=== SOLUTION SUMMARY ===
+Cats: almond, gwenivere, tibbit
+Board: 2
+Solution status: 4
+Raw objective value: 600000045.0
+Actual score: 45
+Number of chosen patches: 5
+
+Chosen patch details:
+  Index 9: [11, 12, 18, 19, 20] (weight 9) - Edge patterns: FERNS
+  Index 16: [26, 33, 34, 39, 40] (weight 9) - Edge patterns: QUATREFOIL
+  Index 376: [3, 9, 10, 16, 23, 24, 32] (weight 11) - Edge patterns: STRIPES
+  Index 3375: [21, 29, 31, 36, 37, 38, 45] (weight 11) - Edge patterns: STRIPES
+  Index 4225: [1, 8, 15, 22] (weight 5) - Edge patterns: VINES

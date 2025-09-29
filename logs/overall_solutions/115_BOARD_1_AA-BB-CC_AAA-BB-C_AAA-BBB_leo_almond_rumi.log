@@ -1,0 +1,100 @@
+================================================================================
+CALICO COMBINED SOLVER RESULTS
+================================================================================
+Board: BOARD_1
+Design Goals: AA-BB-CC -> AAA-BB-C -> AAA-BBB
+Cats: leo, almond, rumi
+Timestamp: 2025-09-08 13:21:35
+================================================================================
+
+CONFIGURATION COMPARISON TABLE
+================================================================================
+Note: Missing color configurations were skipped due to optimal solution with max button score.
+Only configurations 1-4 (no missing + missing patterns) were tested.
+
+#   Configuration                       Status       Score      Best  
+----------------------------------------------------------------------
+1   No missing (complete)               OPTIMAL      115        YES   
+2   Missing pattern for goal 3          OPTIMAL      114              
+3   Missing color for goal 3            OPTIMAL      110              
+
+================================================================================
+
+BEST CONFIGURATION DETAILS
+================================================================================
+Status: OPTIMAL
+Total Objective Value: 115
+Raw Objective Value: 600000080.0
+Base Score (% 100000): 80
+Design Goals Score: 35
+Solve Time: 233.11397886600002s
+
+DETAILED RESULTS:
+------------------------------------------------------------
+DESIGN GOALS RESULTS:
+----------------------------------------
+Total Design Goals Score: 35
+
+  Goal 1 (AA-BB-CC): 11 points - COMPLETE (both pattern and color)
+  Goal 2 (AAA-BB-C): 11 points - COMPLETE (both pattern and color)
+  Goal 3 (AAA-BBB): 13 points - COMPLETE (both pattern and color)
+
+CATS RESULTS:
+----------------------------------------
+Cats Objective: 47
+Patches Selected: 7
+  leo: 2 patches, weight 22
+    Patch 1: [9, 10, 11, 12, 13] (weight 11) - Pattern: DOTS
+    Patch 2: [20, 26, 33, 39, 46] (weight 11) - Pattern: VINES
+  rumi: 5 patches, weight 25
+    Patch 1: [7, 15, 22] (weight 5) - Pattern: FLOWERS
+    Patch 2: [8, 16, 23] (weight 5) - Pattern: FERNS
+    Patch 3: [18, 24, 31] (weight 5) - Pattern: FLOWERS
+    Patch 4: [21, 29, 36] (weight 5) - Pattern: FERNS
+    Patch 5: [32, 38, 45] (weight 5) - Pattern: FERNS
+
+BUTTONS RESULTS:
+----------------------------------------
+Buttons Objective: 11
+K-consistent Components: 10
+Rainbow Bonus: Yes
+Representative Components:
+  Component 1: Subset 7 with BLUE
+    Tiles (absolute positions): 22, 16, 23
+  Component 2: Subset 32 with NAVY
+    Tiles (absolute positions): 24, 31, 18
+  Component 3: Subset 76 with YELLOW
+    Tiles (absolute positions): 8, 15
+  Component 4: Subset 79 with PINK
+    Tiles (absolute positions): 33, 40
+  Component 5: Subset 82 with PINK
+    Tiles (absolute positions): 9, 10
+  Component 6: Subset 84 with NAVY
+    Tiles (absolute positions): 29, 36
+  Component 7: Subset 88 with PURPLE
+    Tiles (absolute positions): 11, 12
+  Component 8: Subset 97 with GREEN
+    Tiles (absolute positions): 32, 39
+  Component 9: Subset 99 with GREEN
+    Tiles (absolute positions): 19, 26
+  Component 10: Subset 101 with BLUE
+    Tiles (absolute positions): 37, 38
+
+QUILT BOARD SOLUTION:
+------------------------------------------------------------
+Calico Quilt Board (7x7 Hexagonal)
+Legend: [Color][Pattern] | G1,G2,G3=Design Goals | ---=Empty | Edge tiles shown
+Colors: B=Blue, G=Green, Y=Yellow, N=Navy, P=Purple, K=Pink
+Note: Odd rows (1,3,5) are shifted right to show hexagonal layout
+
+K🌿   Y▣    N🌿   K🌾   P❋    Y✿    G▣   (row 0)
+   G✿    Y🌾   K●    K●    P●    P●    B●   (row 1)
+B❋    Y✿    B🌾   D1    N✿    G🌿   P🌿  (row 2)
+   N🌾   B✿    B🌾   N✿    D2    G🌿   Y🌾  (row 3)
+P▣    N🌾   D3    N✿    G🌾   K🌿   G❋   (row 4)
+   Y●    N🌾   B✿    B🌾   G🌿   K▣    B✿   (row 5)
+K✿    N❋    K✿    B🌾   G🌿   K●    N▣   (row 6)
+
+(0)  (1)  (2)  (3)  (4)  (5)  (6)   (columns)
+
+================================================================================
